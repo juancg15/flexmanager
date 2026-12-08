@@ -79,7 +79,6 @@ export async function POST(request: Request) {
   }
 
   const body = await request.json().catch(() => null);
-
   const trainer = body ? validateTrainer(body) : null;
 
   if (!trainer) {
@@ -119,7 +118,6 @@ export async function PUT(request: Request) {
   }
 
   const body = await request.json().catch(() => null);
-
   const trainer = body ? validateTrainer(body) : null;
   const id = Number(body?.id);
 
