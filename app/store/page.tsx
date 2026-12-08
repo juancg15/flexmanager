@@ -1,61 +1,101 @@
+"use client";
+
+import { useState } from "react";
 import DashboardLayout from "@/components/layout/DashboardLayout";
 
-const products = [
+const initialProducts = [
   {
     id: 1,
     name: "Whey Protein",
     price: "$59.99",
     stock: 34,
     category: "Protein",
-    image: "🥤",
+    emoji: "🥤",
   },
   {
     id: 2,
-    name: "Creatine Monohydrate",
+    name: "Creatine",
     price: "$29.99",
     stock: 22,
     category: "Supplement",
-    image: "⚡",
+    emoji: "⚡",
   },
   {
     id: 3,
-    name: "Pre-Workout",
-    price: "$39.99",
-    stock: 18,
-    category: "Supplement",
-    image: "🔥",
-  },
-  {
-    id: 4,
-    name: "Shaker Bottle",
-    price: "$14.99",
-    stock: 50,
-    category: "Accessories",
-    image: "🧃",
-  },
-  {
-    id: 5,
     name: "Gym Gloves",
     price: "$24.99",
     stock: 15,
     category: "Accessories",
-    image: "🧤",
-  },
-  {
-    id: 6,
-    name: "FlexManager Hoodie",
-    price: "$49.99",
-    stock: 9,
-    category: "Merchandise",
-    image: "👕",
+    emoji: "🧤",
   },
 ];
 
 export default function StorePage() {
+  const [products, setProducts] =
+    useState(initialProducts);
+
+  const [showForm, setShowForm] =
+    useState(false);
+
+  const [name, setName] =
+    useState("");
+
+  const [price, setPrice] =
+    useState("");
+
+  const [stock, setStock] =
+    useState("");
+
+  const [category, setCategory] =
+    useState("");
+
+  const [emoji, setEmoji] =
+    useState("📦");
+
+  function addProduct() {
+    if (
+      !name ||
+      !price ||
+      !stock ||
+      !category
+    )
+      return;
+
+    const newProduct = {
+      id: Date.now(),
+      name,
+      price,
+      stock: Number(stock),
+      category,
+      emoji,
+    };
+
+    setProducts([
+      ...products,
+      newProduct,
+    ]);
+
+    setName("");
+    setPrice("");
+    setStock("");
+    setCategory("");
+    setEmoji("📦");
+
+    setShowForm(false);
+  }
+
+  function deleteProduct(id: number) {
+    setProducts(
+      products.filter(
+        (product) =>
+          product.id !== id
+      )
+    );
+  }
+
   return (
     <DashboardLayout>
       <div className="space-y-8">
-        {/* Header */}
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-4xl font-bold text-gray-900">
@@ -63,54 +103,156 @@ export default function StorePage() {
             </h1>
 
             <p className="mt-2 text-gray-500">
-              Supplements, accessories, and merchandise
+              Supplements and gym products
             </p>
           </div>
 
-          <button className="rounded-2xl bg-gradient-to-r from-violet-700 to-fuchsia-600 px-6 py-3 text-white font-semibold shadow-lg hover:opacity-90">
+          <button
+            onClick={() =>
+              setShowForm(!showForm)
+            }
+            className="rounded-2xl bg-gradient-to-r from-violet-700 to-fuchsia-600 px-6 py-3 text-white font-semibold"
+          >
             + Add Product
           </button>
         </div>
 
-        {/* Search */}
-        <input
-          type="text"
-          placeholder="Search products..."
-          className="w-full rounded-2xl border border-gray-200 bg-white p-4 text-gray-900 shadow-sm placeholder:text-gray-400"
-        />
+        {showForm && (
+          <div className="rounded-3xl bg-white p-6 shadow-lg">
+            <div className="grid gap-4">
+              <input
+                value={name}
+                onChange={(e) =>
+                  setName(
+                    e.target.value
+                  )
+                }
+                placeholder="Product Name"
+                className="rounded-xl border p-3 text-black"
+              />
 
-        {/* Product Grid */}
+              <input
+                value={price}
+                onChange={(e) =>
+                  setPrice(
+                    e.target.value
+                  )
+                }
+                placeholder="Price"
+                className="rounded-xl border p-3 text-black"
+              />
+
+              <input
+                value={stock}
+                onChange={(e) =>
+                  setStock(
+                    e.target.value
+                  )
+                }
+                placeholder="Stock Quantity"
+                className="rounded-xl border p-3 text-black"
+              />
+
+              <select
+                value={category}
+                onChange={(e) =>
+                  setCategory(
+                    e.target.value
+                  )
+                }
+                className="rounded-xl border p-3 text-black"
+              >
+                <option value="">
+                  Select Category
+                </option>
+
+                <option value="Protein">
+                  Protein
+                </option>
+
+                <option value="Supplement">
+                  Supplement
+                </option>
+
+                <option value="Accessories">
+                  Accessories
+                </option>
+
+                <option value="Merchandise">
+                  Merchandise
+                </option>
+              </select>
+
+              <input
+                value={emoji}
+                onChange={(e) =>
+                  setEmoji(
+                    e.target.value
+                  )
+                }
+                placeholder="Emoji"
+                className="rounded-xl border p-3 text-black"
+              />
+
+              <button
+                onClick={addProduct}
+                className="rounded-xl bg-green-600 p-3 font-semibold text-white"
+              >
+                Save Product
+              </button>
+            </div>
+          </div>
+        )}
+
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
           {products.map((product) => (
             <div
               key={product.id}
-              className="rounded-3xl bg-white p-6 shadow-lg transition-all hover:-translate-y-1 hover:shadow-xl"
+              className="rounded-3xl bg-white p-6 shadow-lg"
             >
-              <div className="mb-4 flex h-20 w-20 items-center justify-center rounded-2xl bg-violet-100 text-5xl">
-                {product.image}
+              <div className="text-5xl">
+                {product.emoji}
               </div>
 
-              <h2 className="text-xl font-bold text-gray-900">
+              <h2 className="mt-4 text-xl font-bold text-gray-900">
                 {product.name}
               </h2>
 
-              <p className="mt-1 text-sm text-gray-500">
+              <p className="mt-1 text-gray-500">
                 {product.category}
               </p>
 
-              <div className="mt-4 flex items-center justify-between">
-                <p className="text-2xl font-bold text-violet-700">
-                  {product.price}
-                </p>
+              <p className="mt-4 text-2xl font-bold text-violet-700">
+                {product.price}
+              </p>
 
-                <span className="rounded-full bg-green-100 px-3 py-1 text-sm font-medium text-green-700">
-                  {product.stock} in stock
-                </span>
+              <p className="mt-2 text-gray-600">
+                Stock: {product.stock}
+              </p>
+
+              <div className="mt-6 flex gap-3">
+                <button
+                  onClick={() =>
+                    alert(
+                      `Edit ${product.name}`
+                    )
+                  }
+                  className="font-semibold text-blue-600"
+                >
+                  Edit
+                </button>
+
+                <button
+                  onClick={() =>
+                    deleteProduct(
+                      product.id
+                    )
+                  }
+                  className="font-semibold text-red-600"
+                >
+                  Delete
+                </button>
               </div>
-
-              <button className="mt-6 w-full rounded-2xl bg-gradient-to-r from-violet-700 to-fuchsia-600 py-3 text-white font-semibold hover:opacity-90">
-                View Product
-              </button>
             </div>
           ))}
         </div>

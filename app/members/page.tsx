@@ -1,6 +1,10 @@
-import DashboardLayout from "@/components/layout/DashboardLayout";
+"use client";
 
-const members = [
+import { useState } from "react";
+import DashboardLayout from "@/components/layout/DashboardLayout";
+import MemberTable from "@/components/members/MemberTable";
+
+const initialMembers = [
   {
     id: 1,
     name: "John Smith",
@@ -25,10 +29,57 @@ const members = [
 ];
 
 export default function MembersPage() {
+  const [members, setMembers] =
+    useState(initialMembers);
+
+  const [showForm, setShowForm] =
+    useState(false);
+
+  const [name, setName] =
+    useState("");
+
+  const [email, setEmail] =
+    useState("");
+
+  const [plan, setPlan] =
+    useState("");
+
+  function addMember() {
+    if (!name || !email || !plan)
+      return;
+
+    const newMember = {
+      id: Date.now(),
+      name,
+      email,
+      plan,
+      status: "Active",
+    };
+
+    setMembers([
+      ...members,
+      newMember,
+    ]);
+
+    setName("");
+    setEmail("");
+    setPlan("");
+
+    setShowForm(false);
+  }
+
+  function deleteMember(id: number) {
+    setMembers(
+      members.filter(
+        (member) =>
+          member.id !== id
+      )
+    );
+  }
+
   return (
     <DashboardLayout>
       <div className="space-y-6">
-        {/* Header */}
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-4xl font-bold text-gray-900">
@@ -40,71 +91,91 @@ export default function MembersPage() {
             </p>
           </div>
 
-          <button className="rounded-2xl bg-gradient-to-r from-violet-700 to-fuchsia-600 px-6 py-3 text-white font-semibold shadow-lg hover:opacity-90">
+          <button
+            onClick={() =>
+              setShowForm(!showForm)
+            }
+            className="rounded-2xl bg-gradient-to-r from-violet-700 to-fuchsia-600 px-6 py-3 text-white font-semibold shadow-lg"
+          >
             + Add Member
           </button>
         </div>
 
-        {/* Search */}
+        {showForm && (
+          <div className="rounded-3xl bg-white p-6 shadow-lg">
+            <div className="grid gap-4">
+              <input
+                value={name}
+                onChange={(e) =>
+                  setName(
+                    e.target.value
+                  )
+                }
+                placeholder="Full Name"
+                className="rounded-xl border p-3 text-black"
+              />
+
+              <input
+                value={email}
+                onChange={(e) =>
+                  setEmail(
+                    e.target.value
+                  )
+                }
+                placeholder="flexmanager@gmail.com"
+                className="rounded-xl border p-3 text-black"
+              />
+
+              <select
+                value={plan}
+                onChange={(e) =>
+                  setPlan(
+                    e.target.value
+                  )
+                }
+                className="rounded-xl border p-3 text-black"
+              >
+                <option value="">
+                  Select Membership Plan
+                </option>
+
+                <option value="Basic">
+                  Basic - $29.99/month
+                </option>
+
+                <option value="Premium">
+                  Premium - $49.99/month
+                </option>
+
+                <option value="Student">
+                  Student - $19.99/month
+                </option>
+
+                <option value="Annual">
+                  Annual - $499/year
+                </option>
+              </select>
+
+              <button
+                onClick={addMember}
+                className="rounded-xl bg-green-600 p-3 font-semibold text-white"
+              >
+                Save Member
+              </button>
+            </div>
+          </div>
+        )}
+
         <input
           type="text"
           placeholder="Search members..."
-          className="w-full rounded-2xl border border-gray-200 bg-white p-4 shadow-sm focus:outline-none focus:ring-2 focus:ring-violet-500"
+          className="w-full rounded-2xl border border-gray-200 bg-white p-4 text-black"
         />
 
-        {/* Table */}
-        <div className="overflow-hidden rounded-3xl bg-white shadow-lg">
-          <table className="w-full">
-            <thead className="bg-gray-50">
-              <tr>
-                <th className="p-4 text-left">Name</th>
-                <th className="p-4 text-left">Email</th>
-                <th className="p-4 text-left">Plan</th>
-                <th className="p-4 text-left">Status</th>
-                <th className="p-4 text-left">Actions</th>
-              </tr>
-            </thead>
-
-            <tbody>
-              {members.map((member) => (
-                <tr
-                  key={member.id}
-                  className="border-t hover:bg-gray-50"
-                >
-                  <td className="p-4 font-medium text-gray-900">
-                    {member.name}
-                  </td>
-
-                  <td className="p-4 text-gray-600">
-                    {member.email}
-                  </td>
-
-                  <td className="p-4 text-gray-600">
-                    {member.plan}
-                  </td>
-
-                  <td className="p-4">
-                    <span
-                      className={`rounded-full px-3 py-1 text-sm font-medium ${
-                        member.status === "Active"
-                          ? "bg-green-100 text-green-700"
-                          : "bg-red-100 text-red-700"
-                      }`}
-                    >
-                      {member.status}
-                    </span>
-                  </td>
-
-                  <td className="p-4">
-                    <button className="text-violet-600 font-semibold hover:text-violet-800">
-                      Edit
-                    </button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <MemberTable
+          members={members}
+          onDelete={deleteMember}
+        />
       </div>
     </DashboardLayout>
   );
