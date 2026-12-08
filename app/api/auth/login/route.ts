@@ -58,13 +58,16 @@ export async function POST(request: Request) {
       .single();
 
   if (profileError || !profile) {
-    await supabase.auth.signOut();
+  console.error("Profile retrieval error:", profileError);
+  console.error("Profile found:", Boolean(profile));
 
-    return NextResponse.json(
-      { error: "Unable to retrieve user profile" },
-      { status: 500 }
-    );
-  }
+  await supabase.auth.signOut();
+
+  return NextResponse.json(
+    { error: "Unable to retrieve user profile" },
+    { status: 500 }
+  );
+}
 
   return NextResponse.json({
     message: "Login successful",

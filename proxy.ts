@@ -20,8 +20,18 @@ export async function proxy(request: NextRequest) {
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 
   const pathname = request.nextUrl.pathname;
-
-const protectedRoutes: string[] = [];
+const protectedRoutes: string[] = [
+  "/dashboard",
+  "/members",
+  "/memberships",
+  "/attendance",
+  "/inventory",
+  "/reservations",
+  "/store",
+  "/profile",
+  "/reports",
+  "/settings",
+];
 
   const isProtected = protectedRoutes.some(
     (route) =>

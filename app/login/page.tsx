@@ -118,7 +118,7 @@ export default function LoginPage() {
                   )
                 }
                 placeholder="Enter your email"
-                className="w-full rounded-2xl border border-gray-200 p-4 focus:outline-none focus:ring-2 focus:ring-violet-500"
+                className="w-full rounded-2xl border border-gray-200 bg-white p-4 text-black placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-violet-500"
               />
             </div>
 
@@ -136,7 +136,7 @@ export default function LoginPage() {
                   )
                 }
                 placeholder="Enter your password"
-                className="w-full rounded-2xl border border-gray-200 p-4 focus:outline-none focus:ring-2 focus:ring-violet-500"
+                className="w-full rounded-2xl border border-gray-200 bg-white p-4 text-black placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-violet-500"
               />
             </div>
 

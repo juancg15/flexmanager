@@ -1,6 +1,16 @@
 import DashboardLayout from "@/components/layout/DashboardLayout";
+import { getCurrentUser } from "@/lib/auth";
+import { redirect } from "next/navigation";
+import { connection } from "next/server";
 
-export default function DashboardPage() {
+export default async function DashboardPage() {
+  await connection();
+
+  const user = await getCurrentUser();
+
+  if (!user) {
+    redirect("/login");
+  }
   const activities = [
     "✅ Member Juan added",
     "✅ Member Dad added",
@@ -26,7 +36,7 @@ export default function DashboardPage() {
         {/* Welcome Banner */}
         <div className="rounded-3xl bg-gradient-to-r from-blue-900 via-slate-800 to-amber-500 p-8 text-white shadow-xl">
           <h2 className="text-3xl font-bold">
-            Welcome Back, Gaurab 👋
+            Welcome Back, {user.fullName} 👋
           </h2>
 
           <p className="mt-2 text-slate-100">
@@ -102,9 +112,9 @@ export default function DashboardPage() {
               Weekly Attendance
             </h3>
 
-            <div className="space-y-4">
-              <div>
-                <p>Monday</p>
+            <div className="space-y-4 text-gray-800">
+  <div>
+    <p>Monday</p>
                 <div className="h-3 rounded-full bg-blue-600 w-1/2" />
               </div>
 

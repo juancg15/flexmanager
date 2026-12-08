@@ -223,3 +223,21 @@ ON public.announcements
 FOR SELECT
 TO authenticated
 USING (true);
+
+GRANT USAGE ON SCHEMA public TO authenticated;
+
+GRANT SELECT ON TABLE public.profiles TO authenticated;
+
+GRANT SELECT, INSERT, UPDATE, DELETE
+ON TABLE
+    public.members,
+    public.membership_plans,
+    public.memberships,
+    public.attendance,
+    public.trainers,
+    public.fitness_classes,
+    public.class_registrations,
+    public.fitness_goals,
+    public.workout_history,
+    public.announcements
+TO authenticated;
