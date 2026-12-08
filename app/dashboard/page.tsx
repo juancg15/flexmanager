@@ -2,7 +2,7 @@ import DashboardLayout from "@/components/layout/DashboardLayout";
 import { getCurrentUser } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
-
+export const instant = false;
 export default async function DashboardPage() {
   await connection();
 
