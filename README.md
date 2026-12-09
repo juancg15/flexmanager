@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FlexManager – Gym Membership Management System
 
-## Getting Started
+FlexManager is a web application designed to help gym staff manage
+memberships, attendance, reservations, and daily gym operations.
 
-First, run the development server:
+Developed for CPRG 306 – Web Development II at SAIT.
+
+## Team – GJ Codes
+
+- Gaurab Sapkota – Frontend Development and UI Design
+- Juan Carlo Garcia – Backend Development, Database, Integration, and Deployment
+
+## Features
+
+- User authentication and role-based access
+- Dashboard and gym statistics
+- Member and membership management
+- Attendance check-in and check-out
+- Facility reservations
+- Inventory and store management
+- Reports and activity tracking
+
+## Technologies Used
+
+- Next.js, React, and TypeScript
+- Tailwind CSS
+- Node.js and REST APIs
+- Supabase Authentication and PostgreSQL
+- GitHub and Vercel
+
+## Installation
+
+Clone the repository:
+
+```bash
+git clone -b feature/backend-integration https://github.com/juancg15/flexmanager.git
+cd flexmanager
+npm install
+```
+
+Create a `.env.local` file with your Supabase configuration:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your_supabase_publishable_key
+```
+
+A configured Supabase database is required. The included SQL scripts
+may not reflect all recent database changes.
+
+Start the application:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Live Website
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+https://flexmanager123.vercel.app
 
-## Learn More
+Test login credentials are provided separately through Brightspace.
 
-To learn more about Next.js, take a look at the following resources:
+## Course Information
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Institution: SAIT
+- Course: CPRG 306 – Web Development II
+- Semester: Fall 2026
