@@ -1,8 +1,19 @@
+/*
+ * Authors: Gaurab Sapkota and Juan Garcia
+ * Date: December 8, 2026
+ * Description:
+ * This component provides navigation for FlexManager.
+ * It receives the authenticated user's account role.
+ * Administrative navigation items are hidden from regular members.
+ * The current page is highlighted using the pathname.
+ * The output is a role-based navigation sidebar.
+ */
+
 "use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { 
+import {
   LayoutDashboard,
   Users,
   CalendarCheck,
@@ -20,56 +31,75 @@ const menuItems = [
     name: "Dashboard",
     href: "/dashboard",
     icon: LayoutDashboard,
+    adminOnly: false,
   },
   {
     name: "Members",
     href: "/members",
     icon: Users,
+    adminOnly: false,
   },
   {
     name: "Attendance",
     href: "/attendance",
     icon: CalendarCheck,
+    adminOnly: false,
   },
   {
     name: "Memberships",
     href: "/memberships",
     icon: CreditCard,
+    adminOnly: false,
   },
   {
     name: "Reservations",
     href: "/reservations",
     icon: Calendar,
+    adminOnly: false,
   },
   {
     name: "Store",
     href: "/store",
     icon: ShoppingCart,
+    adminOnly: true,
   },
   {
     name: "Inventory",
     href: "/inventory",
     icon: Package,
+    adminOnly: true,
   },
   {
     name: "Reports",
     href: "/reports",
     icon: BarChart3,
+    adminOnly: true,
   },
   {
     name: "Profile",
     href: "/profile",
     icon: User,
+    adminOnly: false,
   },
   {
     name: "Settings",
     href: "/settings",
     icon: Settings,
+    adminOnly: true,
   },
 ];
 
-export default function Sidebar() {
+export default function Sidebar({
+  role,
+}: {
+  role: string;
+}) {
   const pathname = usePathname();
+  const isAdmin = role === "admin";
+
+  const visibleItems = menuItems.filter(
+    (item) => !item.adminOnly || isAdmin
+  );
 
   return (
     <aside className="w-72 min-h-screen bg-gradient-to-b from-violet-800 via-purple-700 to-fuchsia-600 text-white shadow-2xl">
@@ -81,13 +111,21 @@ export default function Sidebar() {
         <p className="mt-2 text-purple-100">
           Gym Management System
         </p>
+
+        <p className="mt-3 text-sm text-purple-200">
+          {isAdmin ? "Administrator" : "Member"}
+        </p>
       </div>
 
       <nav className="px-4 space-y-2">
-        {menuItems.map((item) => {
+        {visibleItems.map((item) => {
           const Icon = item.icon;
-
           const active = pathname === item.href;
+
+          const displayName =
+            !isAdmin && item.name === "Members"
+              ? "My Information"
+              : item.name;
 
           return (
             <Link
@@ -101,7 +139,7 @@ export default function Sidebar() {
             >
               <Icon size={20} />
 
-              <span>{item.name}</span>
+              <span>{displayName}</span>
             </Link>
           );
         })}

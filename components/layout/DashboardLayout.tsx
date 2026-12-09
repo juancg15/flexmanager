@@ -3,10 +3,10 @@
  * Date: December 8, 2026
  * Description:
  * This component provides the shared dashboard layout.
- * It requests the authenticated user's profile from the API.
+ * It retrieves the authenticated user's profile and role.
  * It redirects unauthenticated users to the login page.
- * It passes the user's name to the navigation header.
- * The output is a shared layout with navigation and page content.
+ * It passes the user's name and role to the navigation components.
+ * The output is a role-based layout with navigation and page content.
  */
 
 "use client";
@@ -22,7 +22,9 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   const router = useRouter();
+
   const [fullName, setFullName] = useState("");
+  const [role, setRole] = useState("user");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -44,7 +46,11 @@ export default function DashboardLayout({
 
         const data = await response.json();
 
-        setFullName(data.user.fullName);
+        setFullName(
+          data.user.fullName ?? data.user.email ?? "User"
+        );
+
+        setRole(data.user.role ?? "user");
         setLoading(false);
       } catch {
         setError("Unable to load user profile");
@@ -73,7 +79,7 @@ export default function DashboardLayout({
 
   return (
     <div className="flex min-h-screen bg-gradient-to-br from-slate-100 via-blue-50 to-yellow-50">
-      <Sidebar />
+      <Sidebar role={role} />
 
       <div className="flex-1 flex flex-col">
         <Navbar fullName={fullName} />
