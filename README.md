@@ -41,8 +41,8 @@ npm install
 Create a `.env.local` file with your Supabase configuration:
 
 ```env
-NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
-NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your_supabase_publishable_key
+NEXT_PUBLIC_SUPABASE_URL=https://dupaqvdjftqtmbcnasrh.supabase.co
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_nk7_k9rb13D1GOG2mL9R-Q_UsfHwjZr
 ```
 
 A configured Supabase database is required. The included SQL scripts
